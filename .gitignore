@@ -57,6 +57,13 @@ node_modules
 outputs/
 /scratchpad/
 
+# Rust build artifacts
+quant_engine/target/
+
+# Next.js build output
+frontend/.next/
+frontend/out/
+
 # Database files (users will have their own local databases)
 *.db
 *.db-journal

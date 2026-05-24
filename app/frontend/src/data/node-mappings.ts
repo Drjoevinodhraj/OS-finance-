@@ -77,6 +77,30 @@ const baseNodeTypeDefinitions: Record<string, NodeTypeDefinition> = {
       },
     }),
   },
+  "JSON Output": {
+    createNode: (position: { x: number, y: number }): AppNode => ({
+      id: `json-output-node_${generateUniqueIdSuffix()}`,
+      type: "json-output-node",
+      position,
+      data: {
+        name: "JSON Output",
+        description: "Displays analysis results as structured JSON. Optionally saves to file.",
+        status: "Idle",
+      },
+    }),
+  },
+  "Investment Report": {
+    createNode: (position: { x: number, y: number }): AppNode => ({
+      id: `investment-report-node_${generateUniqueIdSuffix()}`,
+      type: "investment-report-node",
+      position,
+      data: {
+        name: "Investment Report",
+        description: "Generates a formatted investment report from analysis results.",
+        status: "Idle",
+      },
+    }),
+  },
 };
 
 /**

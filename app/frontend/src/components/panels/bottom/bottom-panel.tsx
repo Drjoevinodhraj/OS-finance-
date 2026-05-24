@@ -1,11 +1,11 @@
 import { useLayoutContext } from '@/contexts/layout-context';
 import { useResizable } from '@/hooks/use-resizable';
 import { cn } from '@/lib/utils';
-import { FileText, X } from 'lucide-react';
+import { AlertTriangle, BarChart3, Bug, FileText, Terminal, X } from 'lucide-react';
 import { ReactNode, useEffect } from 'react';
 import { Button } from '../../ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../../ui/tabs';
-import { OutputTab } from './tabs';
+import { AnalyticsTab, DebugConsoleTab, OutputTab, ProblemsTab, TerminalTab } from './tabs';
 
 interface BottomPanelProps {
   children?: ReactNode;
@@ -71,6 +71,34 @@ export function BottomPanel({
                 <FileText size={14} />
                 Output
               </TabsTrigger>
+              <TabsTrigger 
+                value="analytics"
+                className="flex items-center gap-2 px-3 py-1.5 text-sm data-[state=active]:active-item text-muted-foreground"
+              >
+                <BarChart3 size={14} />
+                Analytics
+              </TabsTrigger>
+              <TabsTrigger 
+                value="debug"
+                className="flex items-center gap-2 px-3 py-1.5 text-sm data-[state=active]:active-item text-muted-foreground"
+              >
+                <Bug size={14} />
+                Debug
+              </TabsTrigger>
+              <TabsTrigger 
+                value="problems"
+                className="flex items-center gap-2 px-3 py-1.5 text-sm data-[state=active]:active-item text-muted-foreground"
+              >
+                <AlertTriangle size={14} />
+                Problems
+              </TabsTrigger>
+              <TabsTrigger 
+                value="terminal"
+                className="flex items-center gap-2 px-3 py-1.5 text-sm data-[state=active]:active-item text-muted-foreground"
+              >
+                <Terminal size={14} />
+                Terminal
+              </TabsTrigger>
             </TabsList>
             
             <Button
@@ -91,6 +119,18 @@ export function BottomPanel({
         <Tabs value={currentBottomTab} className="h-full">
           <TabsContent value="output" className="h-full m-0 p-4">
             <OutputTab className="h-full" />
+          </TabsContent>
+          <TabsContent value="analytics" className="h-full m-0 p-4">
+            <AnalyticsTab className="h-full" />
+          </TabsContent>
+          <TabsContent value="debug" className="h-full m-0 p-4">
+            <DebugConsoleTab className="h-full" />
+          </TabsContent>
+          <TabsContent value="problems" className="h-full m-0 p-4">
+            <ProblemsTab className="h-full" />
+          </TabsContent>
+          <TabsContent value="terminal" className="h-full m-0 p-4">
+            <TerminalTab className="h-full" />
           </TabsContent>
         </Tabs>
       </div>

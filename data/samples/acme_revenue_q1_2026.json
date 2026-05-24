@@ -1,0 +1,24 @@
+{
+  "transactions": [
+    {"id": "T001", "product": "Widget Pro", "region": "North America", "amount": 125000, "period": "2026-01"},
+    {"id": "T002", "product": "Widget Pro", "region": "Europe", "amount": 95000, "period": "2026-01"},
+    {"id": "T003", "product": "Widget Basic", "region": "North America", "amount": 45000, "period": "2026-01"},
+    {"id": "T004", "product": "Widget Pro", "region": "Asia Pacific", "amount": 78000, "period": "2026-02"},
+    {"id": "T005", "product": "Widget Basic", "region": "Europe", "amount": 32000, "period": "2026-02"},
+    {"id": "T006", "product": "Widget Premium", "region": "North America", "amount": 210000, "period": "2026-02"},
+    {"id": "T007", "product": "Widget Pro", "region": "North America", "amount": 132000, "period": "2026-03"},
+    {"id": "T008", "product": "Widget Premium", "region": "Europe", "amount": 185000, "period": "2026-03"},
+    {"id": "T009", "product": "Widget Basic", "region": "Asia Pacific", "amount": 28000, "period": "2026-03"},
+    {"id": "T010", "product": "Widget Pro", "region": "Europe", "amount": 102000, "period": "2026-03"}
+  ],
+  "products": {
+    "Widget Basic": {"unit_cost": 150, "margin": 0.55},
+    "Widget Pro": {"unit_cost": 300, "margin": 0.62},
+    "Widget Premium": {"unit_cost": 500, "margin": 0.70}
+  },
+  "regions": {
+    "North America": {"currency": "USD", "tax_rate": 0.21},
+    "Europe": {"currency": "EUR", "tax_rate": 0.19},
+    "Asia Pacific": {"currency": "SGD", "tax_rate": 0.07}
+  }
+}

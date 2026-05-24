@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Hedge Fund Orchestrator</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0f172a; color: #e2e8f0; padding: 20px; }
+  .container { max-width: 1200px; margin: 0 auto; }
+  h1 { font-size: 1.8rem; margin-bottom: 8px; }
+  h1 span { color: #38bdf8; }
+  .subtitle { color: #94a3b8; margin-bottom: 24px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; margin-bottom: 32px; }
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 20px; transition: border-color .2s; }
+  .card:hover { border-color: #38bdf8; }
+  .card h3 { color: #38bdf8; margin-bottom: 6px; }
+  .card p { color: #94a3b8; font-size: .9rem; margin-bottom: 14px; }
+  .badge { display: inline-block; background: #334155; padding: 2px 8px; border-radius: 4px; font-size: .75rem; color: #94a3b8; }
+  .btn { display: inline-block; background: #38bdf8; color: #0f172a; border: none; padding: 8px 18px; border-radius: 6px; font-size: .85rem; font-weight: 600; cursor: pointer; text-decoration: none; transition: background .2s; }
+  .btn:hover { background: #7dd3fc; }
+  .btn-outline { background: transparent; color: #38bdf8; border: 1px solid #38bdf8; }
+  .form-group { margin-bottom: 12px; }
+  .form-group label { display: block; font-size: .8rem; color: #94a3b8; margin-bottom: 4px; }
+  .form-group input, .form-group textarea { width: 100%; background: #0f172a; border: 1px solid #334155; color: #e2e8f0; padding: 8px 10px; border-radius: 6px; font-size: .85rem; }
+  .form-group textarea { font-family: monospace; min-height: 60px; resize: vertical; }
+  select { background: #0f172a; border: 1px solid #334155; color: #e2e8f0; padding: 6px 10px; border-radius: 6px; font-size: .85rem; }
+  .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,.6); z-index: 100; }
+  .modal-overlay.active { display: flex; align-items: center; justify-content: center; }
+  .modal { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 24px; width: 480px; max-width: 90vw; max-height: 80vh; overflow-y: auto; }
+  .modal h2 { margin-bottom: 16px; }
+  .close-btn { float: right; background: none; border: none; color: #94a3b8; font-size: 1.4rem; cursor: pointer; }
+  .close-btn:hover { color: #e2e8f0; }
+  .section-title { font-size: 1.2rem; margin: 24px 0 12px; color: #e2e8f0; }
+  .result-table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+  .result-table th, .result-table td { text-align: left; padding: 8px 12px; border-bottom: 1px solid #334155; font-size: .85rem; }
+  .result-table th { color: #94a3b8; font-weight: 500; }
+  .status-completed { color: #22c55e; }
+  .status-failed { color: #ef4444; }
+  .status-running { color: #facc15; }
+  .flash { animation: flash 1.5s ease-out; }
+  @keyframes flash { 0% { background: #38bdf833; } 100% { background: transparent; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>🧠 <span>AI Hedge Fund</span> Orchestrator</h1>
+  <p class="subtitle">Run multi-agent financial workflows — revenue analysis, financial control, COGS, OpEx, FP&A</p>
+
+  <div class="grid">
+    {% for name, desc in workflows.items() %}
+    <div class="card">
+      <h3>{{ name }}</h3>
+      <p>{{ desc }}</p>
+      <span class="badge">workflow</span>
+      <button class="btn" style="margin-top:10px" onclick="openModal('{{ name }}', 'workflow')">Run</button>
+    </div>
+    {% endfor %}
+  </div>
+
+  <h2 class="section-title">🎯 Single Role Mode</h2>
+  <div class="grid">
+    {% for name, desc in single_roles.items() %}
+    <div class="card">
+      <h3>{{ name }}</h3>
+      <p>{{ desc }}</p>
+      <span class="badge">role</span>
+      <button class="btn btn-outline" style="margin-top:10px" onclick="openModal('{{ name }}', 'role')">Run</button>
+    </div>
+    {% endfor %}
+  </div>
+
+  {% if recent_results %}
+  <h2 class="section-title">📋 Recent Results ({{ result_count }} total)</h2>
+  <table class="result-table">
+    <tr><th>Workflow</th><th>ID</th><th>Status</th><th>When</th><th></th></tr>
+    {% for r in recent_results %}
+    <tr class="flash">
+      <td>{{ r.workflow_name }}</td>
+      <td style="font-family:monospace;font-size:.8rem">{{ r.workflow_id[-20:] }}</td>
+      <td class="status-{{ r.status }}">{{ r.status }}</td>
+      <td>{{ r.get('completed_at','')[:19] }}</td>
+      <td><a href="/results/{{ r.workflow_id }}" class="btn btn-outline" style="padding:4px 12px;font-size:.75rem">View</a></td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% endif %}
+</div>
+
+<div class="modal-overlay" id="runModal">
+  <div class="modal">
+    <button class="close-btn" onclick="closeModal()">&times;</button>
+    <h2 id="modalTitle">Run Workflow</h2>
+    <form id="runForm" onsubmit="submitRun(event)">
+      <input type="hidden" name="name" id="wfName">
+      <input type="hidden" name="type" id="wfType">
+
+      <div class="form-group">
+        <label>Company Name</label>
+        <input name="company" id="company" placeholder="e.g., Acme Corp">
+      </div>
+      <div class="form-group">
+        <label>Ticker Symbol <span style="color:#64748b">(research workflows)</span></label>
+        <input name="ticker" id="ticker" placeholder="e.g., AAPL">
+      </div>
+      <div class="form-group">
+        <label>CSV Data <span style="color:#64748b">(paste CSV rows for raw data)</span></label>
+        <textarea name="raw_csv" id="raw_csv" placeholder="date,product,region,amount,quantity,customer_type"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Extra Data <span style="color:#64748b">(JSON, e.g. {"budgeted_revenue": 120000})</span></label>
+        <textarea name="extra_data" id="extra_data" placeholder='{"budgeted_revenue": 120000}'></textarea>
+      </div>
+      <div class="form-group" style="display:flex;gap:12px;align-items:center">
+        <div>
+          <label>Mode</label>
+          <select name="mode" id="mode">
+            <option value="full">Full</option>
+            <option value="single-role">Single Role</option>
+            <option value="partial">Partial (skip steps)</option>
+          </select>
+        </div>
+        <div>
+          <label>Role (single-role mode)</label>
+          <input name="role" id="role" placeholder="revenue-analyst">
+        </div>
+        <div>
+          <label>Skip Steps (comma-sep)</label>
+          <input name="skip_steps" id="skipSteps" placeholder="report-generator,delivery">
+        </div>
+      </div>
+      <button type="submit" class="btn" style="margin-top:12px;width:100%">🚀 Run</button>
+    </form>
+    <div id="resultArea" style="display:none;margin-top:16px;padding:12px;background:#0f172a;border-radius:8px">
+      <p id="resultStatus"></p>
+      <a id="resultLink" href="#" class="btn btn-outline" style="margin-top:8px">View Full Results</a>
+    </div>
+  </div>
+</div>
+
+<script>
+function openModal(name, type) {
+  document.getElementById('wfName').value = name;
+  document.getElementById('wfType').value = type;
+  document.getElementById('modalTitle').textContent = 'Run: ' + name;
+  document.getElementById('resultArea').style.display = 'none';
+  document.getElementById('runModal').classList.add('active');
+}
+function closeModal() {
+  document.getElementById('runModal').classList.remove('active');
+}
+async function submitRun(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('button[type=submit]');
+  btn.disabled = true; btn.textContent = '⏳ Running...';
+
+  const name = document.getElementById('wfName').value;
+  let extra = {};
+  try {
+    const raw = document.getElementById('extra_data').value;
+    if (raw) extra = JSON.parse(raw);
+  } catch(_) { extra = { _parse_error: 'invalid JSON' }; }
+
+  const body = {
+    company: document.getElementById('company').value,
+    ticker: document.getElementById('ticker').value,
+    raw_csv: document.getElementById('raw_csv').value,
+    extra_data: extra,
+    mode: document.getElementById('mode').value,
+    role: document.getElementById('role').value,
+    skip_steps: document.getElementById('skipSteps').value,
+  };
+
+  try {
+    const res = await fetch('/api/workflows/' + encodeURIComponent(name) + '/run', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(body),
+    });
+    const data = await res.json();
+    document.getElementById('resultArea').style.display = 'block';
+    if (data.status === 'completed') {
+      document.getElementById('resultStatus').innerHTML = '✅ <strong>Completed</strong> — ' + data.message;
+    } else {
+      document.getElementById('resultStatus').innerHTML = '❌ <strong>' + data.status + '</strong> — ' + data.message;
+    }
+    document.getElementById('resultLink').href = '/results/' + data.workflow_id;
+    document.getElementById('resultLink').style.display = 'inline-block';
+    setTimeout(() => location.reload(), 1000);
+  } catch(err) {
+    document.getElementById('resultArea').style.display = 'block';
+    document.getElementById('resultStatus').innerHTML = '❌ Error: ' + err.message;
+  }
+  btn.disabled = false; btn.textContent = '🚀 Run';
+}
+</script>
+</body>
+</html>

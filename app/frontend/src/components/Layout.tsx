@@ -8,6 +8,7 @@ import { FlowProvider, useFlowContext } from '@/contexts/flow-context';
 import { LayoutProvider, useLayoutContext } from '@/contexts/layout-context';
 import { TabsProvider, useTabsContext } from '@/contexts/tabs-context';
 import { useLayoutKeyboardShortcuts } from '@/hooks/use-keyboard-shortcuts';
+import { useRouter } from '@/hooks/use-router';
 import { cn } from '@/lib/utils';
 import { SidebarStorageService } from '@/services/sidebar-storage';
 import { TabService } from '@/services/tab-service';
@@ -39,6 +40,9 @@ function LayoutContent({ children }: { children: ReactNode }) {
     const tabData = TabService.createSettingsTab();
     openTab(tabData);
   };
+
+  // Initialize hash-based router for deep linking
+  useRouter();
 
   // Add keyboard shortcuts for toggling sidebars and fit view
   useLayoutKeyboardShortcuts(

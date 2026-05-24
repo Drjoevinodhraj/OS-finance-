@@ -5,6 +5,8 @@ import {
   Calculator,
   ChartLine,
   ChartPie,
+  FileJson,
+  FileText,
   LucideIcon,
   Network,
   Play,
@@ -66,8 +68,8 @@ export const getComponentGroups = async (): Promise<ComponentGroup[]> => {
       iconColor: "text-green-500",
       items: [
         { name: "Portfolio Manager", icon: Brain },
-        // { name: "JSON Output", icon: FileJson },
-        // { name: "Investment Report", icon: FileText },
+        { name: "JSON Output", icon: FileJson },
+        { name: "Investment Report", icon: FileText },
       ]
     },
   ];
