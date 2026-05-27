@@ -47,7 +47,7 @@ class GraphEdge(BaseModel):
     data: Optional[Dict[str, Any]] = None
 
 
-class HedgeFundResponse(BaseModel):
+class QuantWiseResponse(BaseModel):
     decisions: dict
     analyst_signals: dict
 
@@ -57,8 +57,8 @@ class ErrorResponse(BaseModel):
     error: str | None = None
 
 
-# Base class for shared fields between HedgeFundRequest and BacktestRequest
-class BaseHedgeFundRequest(BaseModel):
+# Base class for shared fields between QuantWiseRequest and BacktestRequest
+class BaseQuantWiseRequest(BaseModel):
     tickers: List[str]
     graph_nodes: List[GraphNode]
     graph_edges: List[GraphEdge]
@@ -91,7 +91,7 @@ class BaseHedgeFundRequest(BaseModel):
         return self.model_name, self.model_provider
 
 
-class BacktestRequest(BaseHedgeFundRequest):
+class BacktestRequest(BaseQuantWiseRequest):
     start_date: str
     end_date: str
     initial_capital: float = 100000.0
@@ -128,7 +128,7 @@ class BacktestResponse(BaseModel):
     final_portfolio: Dict[str, Any]
 
 
-class HedgeFundRequest(BaseHedgeFundRequest):
+class QuantWiseRequest(BaseQuantWiseRequest):
     end_date: Optional[str] = Field(default_factory=lambda: datetime.now().strftime("%Y-%m-%d"))
     start_date: Optional[str] = None
     initial_cash: float = 100000.0

@@ -10,7 +10,7 @@ interface TerminalLine {
   type: 'input' | 'output' | 'system' | 'error';
 }
 
-const WELCOME_MESSAGE = `Welcome to AI Hedge Fund Terminal
+const WELCOME_MESSAGE = `Welcome to QuantWise Terminal
 Type 'help' for available commands or 'clear' to clear the screen.`;
 
 const HELP_TEXT = `Available commands:
@@ -21,7 +21,7 @@ const HELP_TEXT = `Available commands:
   status            Show flow status
   echo <text>       Echo text back`;
 
-const VERSION_INFO = `AI Hedge Fund Terminal v1.0.0
+const VERSION_INFO = `QuantWise Terminal v1.0.0
 Frontend: React 18 + Vite 5 + TypeScript
 Flow Engine: @xyflow/react v12`;
 
@@ -38,7 +38,7 @@ const AGENTS_LIST = `Available agents:
 
 const ART = `
   ╔══════════════════════════════╗
-  ║  AI HEDGE FUND  v2.0        ║
+  ║  QUANTWISE  v2.0            ║
   ║  ─────────────────────       ║
   ║  Where data meets dollars   ║
   ╚══════════════════════════════╝

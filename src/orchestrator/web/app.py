@@ -25,7 +25,7 @@ from src.orchestrator.core.trading.backtest import BacktestEngine, BacktestResul
 from src.orchestrator.core.features import FeaturePipeline
 from src.orchestrator.core.persistence import SQLiteStore
 
-app = FastAPI(title="AI Hedge Fund Orchestrator", version="2.0.0")
+app = FastAPI(title="QuantWise Orchestrator", version="2.0.0")
 
 _template_dir = str(Path(__file__).resolve().parent / "templates")
 _jinja_env = Environment(

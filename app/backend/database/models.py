@@ -3,9 +3,9 @@ from sqlalchemy.sql import func
 from .connection import Base
 
 
-class HedgeFundFlow(Base):
+class QuantWiseFlow(Base):
     """Table to store React Flow configurations (nodes, edges, viewport)"""
-    __tablename__ = "hedge_fund_flows"
+    __tablename__ = "quantwise_flows"
     
     id = Column(Integer, primary_key=True, index=True)
     created_at = Column(DateTime(timezone=True), server_default=func.now())
@@ -26,12 +26,12 @@ class HedgeFundFlow(Base):
     tags = Column(JSON, nullable=True)  # Store tags for categorization
 
 
-class HedgeFundFlowRun(Base):
-    """Table to track individual execution runs of a hedge fund flow"""
-    __tablename__ = "hedge_fund_flow_runs"
+class QuantWiseFlowRun(Base):
+    """Table to track individual execution runs of a QuantWise flow"""
+    __tablename__ = "quantwise_flow_runs"
     
     id = Column(Integer, primary_key=True, index=True)
-    flow_id = Column(Integer, ForeignKey("hedge_fund_flows.id"), nullable=False, index=True)
+    flow_id = Column(Integer, ForeignKey("quantwise_flows.id"), nullable=False, index=True)
     created_at = Column(DateTime(timezone=True), server_default=func.now())
     updated_at = Column(DateTime(timezone=True), onupdate=func.now())
     
@@ -56,12 +56,12 @@ class HedgeFundFlowRun(Base):
     run_number = Column(Integer, nullable=False, default=1)  # Sequential run number for this flow
 
 
-class HedgeFundFlowRunCycle(Base):
+class QuantWiseFlowRunCycle(Base):
     """Individual analysis cycles within a trading session"""
-    __tablename__ = "hedge_fund_flow_run_cycles"
+    __tablename__ = "quantwise_flow_run_cycles"
     
     id = Column(Integer, primary_key=True, index=True)
-    flow_run_id = Column(Integer, ForeignKey("hedge_fund_flow_runs.id"), nullable=False, index=True)
+    flow_run_id = Column(Integer, ForeignKey("quantwise_flow_runs.id"), nullable=False, index=True)
     cycle_number = Column(Integer, nullable=False)  # 1, 2, 3, etc. within the run
     
     # Timing

@@ -27,7 +27,7 @@ load_dotenv()
 init(autoreset=True)
 
 
-def parse_hedge_fund_response(response):
+def parse_quantwise_response(response):
     """Parses a JSON string and returns a dictionary."""
     try:
         return json.loads(response)
@@ -42,8 +42,8 @@ def parse_hedge_fund_response(response):
         return None
 
 
-##### Run the Hedge Fund #####
-def run_hedge_fund(
+##### Run QuantWise #####
+def run_quantwise(
     tickers: list[str],
     start_date: str,
     end_date: str,
@@ -84,7 +84,7 @@ def run_hedge_fund(
         )
 
         return {
-            "decisions": parse_hedge_fund_response(final_state["messages"][-1].content),
+            "decisions": parse_quantwise_response(final_state["messages"][-1].content),
             "analyst_signals": final_state["data"]["analyst_signals"],
         }
     finally:
@@ -132,7 +132,7 @@ def create_workflow(selected_analysts=None):
 
 if __name__ == "__main__":
     inputs = parse_cli_inputs(
-        description="Run the hedge fund trading system",
+        description="Run the QuantWise trading system",
         require_tickers=True,
         default_months_back=None,
         include_graph_flag=True,
@@ -166,7 +166,7 @@ if __name__ == "__main__":
         },
     }
 
-    result = run_hedge_fund(
+    result = run_quantwise(
         tickers=tickers,
         start_date=inputs.start_date,
         end_date=inputs.end_date,

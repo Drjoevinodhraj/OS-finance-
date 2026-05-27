@@ -77,7 +77,7 @@ def init_db(db_url: str | None = None) -> bool:
     with _db_init_lock:
         if engine is not None:
             return True
-        db_url = db_url or os.environ.get("DATABASE_URL", "sqlite:///data/hedgefund.db")
+        db_url = db_url or os.environ.get("DATABASE_URL", "sqlite:///data/quantwise.db")
         os.makedirs(os.path.dirname(db_url.replace("sqlite:///", "")) or ".", exist_ok=True)
         engine = create_engine(db_url, echo=False)
         Session = sessionmaker(bind=engine)

@@ -231,7 +231,7 @@ export function PortfolioStartNode({
         portfolio_positions: portfolioPositions,
       });
     } else {
-      // Use the regular hedge fund API for single run
+      // Use the regular QuantWise API for single run
       runFlow({
         tickers: tickerList,
         // Send the actual graph structure instead of just selected agents

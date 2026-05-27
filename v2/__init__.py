@@ -1,4 +1,4 @@
-"""AI Hedge Fund v2 — quantitative trading stack.
+"""QuantWise v2 — quantitative trading stack.
 
 A clean-room rebuild focused on quant fundamentals:
 data pipelines, event studies, backtesting, validation,

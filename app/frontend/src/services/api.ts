@@ -4,7 +4,7 @@ import { LanguageModel } from '@/data/models';
 import { extractBaseAgentKey } from '@/data/node-mappings';
 import { flowConnectionManager } from '@/hooks/use-flow-connection';
 import {
-  HedgeFundRequest
+  QuantWiseRequest
 } from '@/services/types';
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
@@ -16,7 +16,7 @@ export const api = {
    */
   getAgents: async (): Promise<Agent[]> => {
     try {
-      const response = await fetch(`${API_BASE_URL}/hedge-fund/agents`);
+      const response = await fetch(`${API_BASE_URL}/quantwise/agents`);
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
       }
@@ -78,14 +78,14 @@ export const api = {
   },
 
   /**
-   * Runs a hedge fund simulation with the given parameters and streams the results
-   * @param params The hedge fund request parameters
+   * Runs a QuantWise simulation with the given parameters and streams the results
+   * @param params The QuantWise request parameters
    * @param nodeContext Node context for updating node states
    * @param flowId The ID of the current flow
    * @returns A function to abort the SSE connection
    */
-  runHedgeFund: (
-    params: HedgeFundRequest, 
+  runQuantWise: (
+    params: QuantWiseRequest, 
     nodeContext: ReturnType<typeof useNodeContext>,
     flowId: string | null = null
   ): (() => void) => {
@@ -106,7 +106,7 @@ export const api = {
     const { signal } = controller;
 
     // Make a POST request with the JSON body
-    fetch(`${API_BASE_URL}/hedge-fund/run`, {
+    fetch(`${API_BASE_URL}/quantwise/run`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

@@ -3,7 +3,7 @@ import { Providers } from './providers';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'AI Hedge Fund Orchestrator',
+  title: 'QuantWise Orchestrator',
   description: 'Multi-agent financial workflow orchestration',
 };
 

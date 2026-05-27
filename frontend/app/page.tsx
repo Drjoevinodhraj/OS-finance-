@@ -33,7 +33,7 @@ export default function DashboardPage() {
         <div className="max-w-7xl mx-auto px-6 h-14 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <Activity className="w-6 h-6 text-primary-400" />
-            <h1 className="text-lg font-bold text-white">AI Hedge Fund <span className="text-primary-400">Orchestrator</span></h1>
+            <h1 className="text-lg font-bold text-white">QuantWise <span className="text-primary-400">Orchestrator</span></h1>
           </div>
           <div className="flex items-center gap-3">
             <Link href="/finllm" className="text-sm text-gray-400 hover:text-primary-400 transition-colors flex items-center gap-1.5">

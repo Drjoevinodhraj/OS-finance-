@@ -1,6 +1,6 @@
 # FinLLMOpt Integration Guide
 
-Integration of [peremartra/FinLLMOpt](https://github.com/peremartra/FinLLMOpt) — optimized Financial Large Language Models — into the AI Hedge Fund Orchestrator.
+Integration of [peremartra/FinLLMOpt](https://github.com/peremartra/FinLLMOpt) — optimized Financial Large Language Models — into the QuantWise Orchestrator.
 
 ---
 

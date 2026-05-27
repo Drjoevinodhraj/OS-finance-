@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# AI Hedge Fund Web Application Setup and Runner
+# QuantWise Web Application Setup and Runner
 # This script makes it easy for non-technical users to run the full web application
 
 set -e  # Exit on any error
@@ -157,12 +157,12 @@ setup_database() {
     print_status "Setting up database..."
     
     # Database will be automatically created by the backend when it starts
-    print_status "Database: SQLite (hedge_fund.db)"
+    print_status "Database: SQLite (quantwise.db)"
     print_status "Location: Project root directory"
     print_status "Tables will be created automatically on first backend startup"
     
     # Check if database already exists
-    if [[ -f "../hedge_fund.db" ]]; then
+    if [[ -f "../quantwise.db" ]]; then
         print_success "Database file already exists!"
     else
         print_status "Database will be created when backend starts for the first time"
@@ -213,7 +213,7 @@ install_frontend() {
 
 # Function to start both services
 start_services() {
-    print_status "Starting the AI Hedge Fund web application..."
+    print_status "Starting the QuantWise web application..."
     print_status "This will start both the backend API and frontend web interface"
     print_status "Press Ctrl+C to stop both services"
     echo ""
@@ -270,7 +270,7 @@ start_services() {
     print_status "Checking database initialization..."
     sleep 2  # Give backend time to initialize database
     
-    if [[ -f "../hedge_fund.db" ]]; then
+    if [[ -f "../quantwise.db" ]]; then
         print_success "Database initialized successfully!"
     else
         print_warning "Database file not found, but will be created on first API call"
@@ -302,13 +302,13 @@ start_services() {
     open_browser "http://localhost:5173"
     
     echo ""
-    print_success "🚀 AI Hedge Fund web application is now running!"
+    print_success "🚀 QuantWise web application is now running!"
     print_success "🌐 Browser should open automatically to http://localhost:5173"
     echo ""
     print_status "Frontend (Web Interface): http://localhost:5173"
     print_status "Backend (API): http://localhost:8000"
     print_status "API Documentation: http://localhost:8000/docs"
-    print_status "Database: SQLite (hedge_fund.db in project root)"
+    print_status "Database: SQLite (quantwise.db in project root)"
     echo ""
     print_status "Press Ctrl+C to stop both services"
     echo ""
@@ -335,7 +335,7 @@ start_services() {
 # Main execution
 main() {
     echo ""
-    print_status "🚀 AI Hedge Fund Web Application Setup"
+    print_status "🚀 QuantWise Web Application Setup"
     print_status "This script will install dependencies and start both frontend and backend services"
     echo ""
     
@@ -350,7 +350,7 @@ main() {
 
 # Show help if requested
 if [[ "$1" == "--help" ]] || [[ "$1" == "-h" ]]; then
-    echo "AI Hedge Fund Web Application Setup and Runner"
+    echo "QuantWise Web Application Setup and Runner"
     echo ""
     echo "Usage: ./run.sh"
     echo ""
@@ -370,7 +370,7 @@ if [[ "$1" == "--help" ]] || [[ "$1" == "-h" ]]; then
     echo "  - Frontend: http://localhost:5173"
     echo "  - Backend API: http://localhost:8000"
     echo "  - API Docs: http://localhost:8000/docs"
-    echo "  - Database: SQLite file (hedge_fund.db) in project root"
+    echo "  - Database: SQLite file (quantwise.db) in project root"
     echo ""
     exit 0
 fi

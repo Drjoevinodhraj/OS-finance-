@@ -2,7 +2,7 @@
 
 # Help text to display when --help is provided
 show_help() {
-  echo "AI Hedge Fund Docker Runner"
+  echo "QuantWise Docker Runner"
   echo ""
   echo "Usage: ./run.sh [OPTIONS] COMMAND"
   echo ""
@@ -17,7 +17,7 @@ show_help() {
   echo "  --show-reasoning    Show reasoning from each agent"
   echo ""
   echo "Commands:"
-  echo "  main                Run the main hedge fund application"
+  echo "  main                Run the main QuantWise application"
   echo "  backtest            Run the backtester"
   echo "  build               Build the Docker image"
   echo "  compose             Run using Docker Compose with integrated Ollama"
@@ -162,7 +162,7 @@ fi
 
 # Build the Docker image if 'build' command is provided
 if [ "$COMMAND" = "build" ]; then
-  docker build -t ai-hedge-fund -f Dockerfile ..
+  docker build -t quantwise -f Dockerfile ..
   exit 0
 fi
 
@@ -341,18 +341,18 @@ if [ -n "$USE_OLLAMA" ]; then
     fi
   fi
 
-  if [[ "$(docker images -q ai-hedge-fund 2> /dev/null)" == "" ]]; then
-    echo "Building AI Hedge Fund image..."
-    docker build -t ai-hedge-fund -f Dockerfile ..
+  if [[ "$(docker images -q quantwise 2> /dev/null)" == "" ]]; then
+    echo "Building QuantWise image..."
+    docker build -t quantwise -f Dockerfile ..
   fi
 
-  echo "Running AI Hedge Fund with Ollama using Docker Compose..."
+  echo "Running QuantWise with Ollama using Docker Compose..."
 
   if [ "$COMMAND" = "main" ]; then
     if [ -n "$SHOW_REASONING" ]; then
-      $COMPOSE_CMD $GPU_CONFIG run --rm hedge-fund-reasoning python src/main.py --ticker $TICKER $COMMAND_OVERRIDE $SHOW_REASONING --ollama
+      $COMPOSE_CMD $GPU_CONFIG run --rm quantwise-reasoning python src/main.py --ticker $TICKER $COMMAND_OVERRIDE $SHOW_REASONING --ollama
     else
-      $COMPOSE_CMD $GPU_CONFIG run --rm hedge-fund-ollama python src/main.py --ticker $TICKER $COMMAND_OVERRIDE --ollama
+      $COMPOSE_CMD $GPU_CONFIG run --rm quantwise-ollama python src/main.py --ticker $TICKER $COMMAND_OVERRIDE --ollama
     fi
   elif [ "$COMMAND" = "backtest" ]; then
     $COMPOSE_CMD $GPU_CONFIG run --rm backtester-ollama python src/backtester.py --ticker $TICKER $COMMAND_OVERRIDE $SHOW_REASONING --ollama
@@ -365,7 +365,7 @@ fi
 CMD="docker run -it --rm -v $(pwd)/.env:/app/.env"
 
 # Add the command
-CMD="$CMD ai-hedge-fund python $SCRIPT_PATH --ticker $TICKER $START_DATE $END_DATE $INITIAL_PARAM --margin-requirement $MARGIN_REQUIREMENT $SHOW_REASONING"
+CMD="$CMD quantwise python $SCRIPT_PATH --ticker $TICKER $START_DATE $END_DATE $INITIAL_PARAM --margin-requirement $MARGIN_REQUIREMENT $SHOW_REASONING"
 
 # Run the command
 echo "Running: $CMD"

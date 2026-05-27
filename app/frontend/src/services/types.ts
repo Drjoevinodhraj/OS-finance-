@@ -33,8 +33,8 @@ export interface PortfolioPosition {
   trade_price: number;
 }
 
-// Base interface for shared fields between HedgeFundRequest and BacktestRequest
-export interface BaseHedgeFundRequest {
+// Base interface for shared fields between QuantWiseRequest and BacktestRequest
+export interface BaseQuantWiseRequest {
   tickers: string[];
   graph_nodes: GraphNode[];
   graph_edges: GraphEdge[];
@@ -45,13 +45,13 @@ export interface BaseHedgeFundRequest {
   portfolio_positions?: PortfolioPosition[];
 }
 
-export interface HedgeFundRequest extends BaseHedgeFundRequest {
+export interface QuantWiseRequest extends BaseQuantWiseRequest {
   end_date?: string;
   start_date?: string;
   initial_cash?: number;
 }
 
-export interface BacktestRequest extends BaseHedgeFundRequest {
+export interface BacktestRequest extends BaseQuantWiseRequest {
   start_date: string;
   end_date: string;
   initial_capital?: number;

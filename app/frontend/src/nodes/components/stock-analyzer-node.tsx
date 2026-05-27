@@ -72,10 +72,10 @@ export function StockAnalyzerNode({
     recoverFlowState
   } = useFlowConnection(flowId);
   
-  // Check if the hedge fund can be run
-  const canRunHedgeFund = canRun && tickers.trim() !== '';
+  // Check if the QuantWise can be run
+  const canRunQuantWise = canRun && tickers.trim() !== '';
   
-  // Add keyboard shortcut for Cmd+Enter / Ctrl+Enter to run hedge fund
+  // Add keyboard shortcut for Cmd+Enter / Ctrl+Enter to run QuantWise
   useKeyboardShortcuts({
     shortcuts: [
       {
@@ -83,7 +83,7 @@ export function StockAnalyzerNode({
         ctrlKey: true,
         metaKey: true,
         callback: () => {
-          if (canRunHedgeFund) {
+          if (canRunQuantWise) {
             handlePlay();
           }
         },
@@ -212,7 +212,7 @@ export function StockAnalyzerNode({
         model_provider: undefined,
       });
     } else {
-      // Use the regular hedge fund API for single run
+      // Use the regular QuantWise API for single run
       runFlow({
         tickers: tickerList,
         // Send the actual graph structure instead of just selected agents
@@ -318,7 +318,7 @@ export function StockAnalyzerNode({
                     className="flex-shrink-0 transition-all duration-200 hover:bg-primary hover:text-primary-foreground active:scale-95"
                     title={showAsProcessing ? "Stop" : `Run (${formatKeyboardShortcut('↵')})`}
                     onClick={showAsProcessing ? handleStop : handlePlay}
-                    disabled={!canRunHedgeFund && !showAsProcessing}
+                    disabled={!canRunQuantWise && !showAsProcessing}
                   >
                     {showAsProcessing ? (
                       <Square className="h-3.5 w-3.5" />

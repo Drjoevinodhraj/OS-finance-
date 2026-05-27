@@ -1,18 +1,18 @@
 from typing import List, Optional
 from sqlalchemy.orm import Session
-from app.backend.database.models import HedgeFundFlow
+from app.backend.database.models import QuantWiseFlow
 
 
 class FlowRepository:
-    """Repository for HedgeFundFlow CRUD operations"""
+    """Repository for QuantWiseFlow CRUD operations"""
     
     def __init__(self, db: Session):
         self.db = db
     
     def create_flow(self, name: str, nodes: dict, edges: dict, description: str = None, 
-                   viewport: dict = None, data: dict = None, is_template: bool = False, tags: List[str] = None) -> HedgeFundFlow:
-        """Create a new hedge fund flow"""
-        flow = HedgeFundFlow(
+                   viewport: dict = None, data: dict = None, is_template: bool = False, tags: List[str] = None) -> QuantWiseFlow:
+        """Create a new QuantWise flow"""
+        flow = QuantWiseFlow(
             name=name,
             description=description,
             nodes=nodes,
@@ -27,26 +27,26 @@ class FlowRepository:
         self.db.refresh(flow)
         return flow
     
-    def get_flow_by_id(self, flow_id: int) -> Optional[HedgeFundFlow]:
+    def get_flow_by_id(self, flow_id: int) -> Optional[QuantWiseFlow]:
         """Get a flow by its ID"""
-        return self.db.query(HedgeFundFlow).filter(HedgeFundFlow.id == flow_id).first()
+        return self.db.query(QuantWiseFlow).filter(QuantWiseFlow.id == flow_id).first()
     
-    def get_all_flows(self, include_templates: bool = True) -> List[HedgeFundFlow]:
+    def get_all_flows(self, include_templates: bool = True) -> List[QuantWiseFlow]:
         """Get all flows, optionally excluding templates"""
-        query = self.db.query(HedgeFundFlow)
+        query = self.db.query(QuantWiseFlow)
         if not include_templates:
-            query = query.filter(HedgeFundFlow.is_template == False)
-        return query.order_by(HedgeFundFlow.updated_at.desc()).all()
+            query = query.filter(QuantWiseFlow.is_template == False)
+        return query.order_by(QuantWiseFlow.updated_at.desc()).all()
     
-    def get_flows_by_name(self, name: str) -> List[HedgeFundFlow]:
+    def get_flows_by_name(self, name: str) -> List[QuantWiseFlow]:
         """Search flows by name (case-insensitive partial match)"""
-        return self.db.query(HedgeFundFlow).filter(
-            HedgeFundFlow.name.ilike(f"%{name}%")
-        ).order_by(HedgeFundFlow.updated_at.desc()).all()
+        return self.db.query(QuantWiseFlow).filter(
+            QuantWiseFlow.name.ilike(f"%{name}%")
+        ).order_by(QuantWiseFlow.updated_at.desc()).all()
     
     def update_flow(self, flow_id: int, name: str = None, description: str = None,
                    nodes: dict = None, edges: dict = None, viewport: dict = None, data: dict = None,
-                   is_template: bool = None, tags: List[str] = None) -> Optional[HedgeFundFlow]:
+                   is_template: bool = None, tags: List[str] = None) -> Optional[QuantWiseFlow]:
         """Update an existing flow"""
         flow = self.get_flow_by_id(flow_id)
         if not flow:
@@ -83,7 +83,7 @@ class FlowRepository:
         self.db.commit()
         return True
     
-    def duplicate_flow(self, flow_id: int, new_name: str = None) -> Optional[HedgeFundFlow]:
+    def duplicate_flow(self, flow_id: int, new_name: str = None) -> Optional[QuantWiseFlow]:
         """Create a copy of an existing flow"""
         original = self.get_flow_by_id(flow_id)
         if not original:

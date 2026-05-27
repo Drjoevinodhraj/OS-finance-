@@ -16,7 +16,7 @@ set MODEL_NAME=
 
 :: Help function
 :show_help
-echo AI Hedge Fund Docker Runner
+echo QuantWise Docker Runner
 echo.
 echo Usage: run.bat [OPTIONS] COMMAND
 echo.
@@ -31,7 +31,7 @@ echo   --ollama-base-url URL  Use an existing Ollama endpoint (implies --ollama)
 echo   --show-reasoning    Show reasoning from each agent
 echo.
 echo Commands:
-echo   main                Run the main hedge fund application
+echo   main                Run the main QuantWise application
 echo   backtest            Run the backtester
 echo   build               Build the Docker image
 echo   compose             Run using Docker Compose with integrated Ollama
@@ -192,7 +192,7 @@ if !ERRORLEVEL! EQU 0 (
 
 :: Build the Docker image if 'build' command is provided
 if "!COMMAND!"=="build" (
-    docker build -t ai-hedge-fund -f Dockerfile ..
+    docker build -t quantwise -f Dockerfile ..
     exit /b 0
 )
 
@@ -373,19 +373,19 @@ if not "!USE_OLLAMA!"=="" (
 :continue_ollama
     )
 
-    docker images -q ai-hedge-fund 2>nul | findstr /r /c:"^..*$" >nul
+    docker images -q quantwise 2>nul | findstr /r /c:"^..*$" >nul
     if !ERRORLEVEL! NEQ 0 (
-        echo Building AI Hedge Fund image...
-        docker build -t ai-hedge-fund -f Dockerfile ..
+        echo Building QuantWise image...
+        docker build -t quantwise -f Dockerfile ..
     )
 
-    echo Running AI Hedge Fund with Ollama using Docker Compose...
+    echo Running QuantWise with Ollama using Docker Compose...
 
     if "!COMMAND!"=="main" (
         if not "!SHOW_REASONING!"=="" (
-            !COMPOSE_CMD! run --rm hedge-fund-reasoning python src/main.py --ticker !TICKER! !COMMAND_OVERRIDE! !SHOW_REASONING! --ollama
+            !COMPOSE_CMD! run --rm quantwise-reasoning python src/main.py --ticker !TICKER! !COMMAND_OVERRIDE! !SHOW_REASONING! --ollama
         ) else (
-            !COMPOSE_CMD! run --rm hedge-fund-ollama python src/main.py --ticker !TICKER! !COMMAND_OVERRIDE! --ollama
+            !COMPOSE_CMD! run --rm quantwise-ollama python src/main.py --ticker !TICKER! !COMMAND_OVERRIDE! --ollama
         )
     ) else if "!COMMAND!"=="backtest" (
         !COMPOSE_CMD! run --rm backtester-ollama python src/backtester.py --ticker !TICKER! !COMMAND_OVERRIDE! !SHOW_REASONING! --ollama
@@ -399,7 +399,7 @@ if not "!USE_OLLAMA!"=="" (
 set CMD=docker run -it --rm -v %cd%\.env:/app/.env
 
 :: Add the command
-set CMD=!CMD! ai-hedge-fund python !SCRIPT_PATH! --ticker !TICKER! !START_DATE! !END_DATE! !INITIAL_PARAM! --margin-requirement !MARGIN_REQUIREMENT! !SHOW_REASONING!
+set CMD=!CMD! quantwise python !SCRIPT_PATH! --ticker !TICKER! !START_DATE! !END_DATE! !INITIAL_PARAM! --margin-requirement !MARGIN_REQUIREMENT! !SHOW_REASONING!
 
 :: Run the command
 echo Running: !CMD!

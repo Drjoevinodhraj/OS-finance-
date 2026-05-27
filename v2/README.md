@@ -2,7 +2,7 @@
 
 > **Status: Work in Progress** — This module is under active development and is not yet integrated into the main application.
 
-v2 is a ground-up rebuild of the AI hedge fund's core engine, replacing personality-based agents with a principled quantitative pipeline.
+v2 is a ground-up rebuild of QuantWise's core engine, replacing personality-based agents with a principled quantitative pipeline.
 
 ## Architecture
 

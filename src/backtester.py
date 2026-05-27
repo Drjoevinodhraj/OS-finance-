@@ -2,7 +2,7 @@ import sys
 
 from colorama import Fore, Style
 
-from src.main import run_hedge_fund
+from src.main import run_quantwise
 from src.backtesting.engine import BacktestEngine
 from src.backtesting.types import PerformanceMetrics
 from src.cli.input import (
@@ -51,7 +51,7 @@ if __name__ == "__main__":
 
     # Create and run the backtester
     backtester = BacktestEngine(
-        agent=run_hedge_fund,
+        agent=run_quantwise,
         tickers=inputs.tickers,
         start_date=inputs.start_date,
         end_date=inputs.end_date,

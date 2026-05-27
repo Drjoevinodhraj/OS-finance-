@@ -11,7 +11,7 @@ import questionary
 from .engine import BacktestEngine
 from src.llm.models import LLM_ORDER, OLLAMA_LLM_ORDER, get_model_info, ModelProvider
 from src.utils.analysts import ANALYST_ORDER
-from src.main import run_hedge_fund
+from src.main import run_quantwise
 from src.utils.ollama import ensure_ollama_and_model
 
 
@@ -51,7 +51,7 @@ def main() -> int:
         choices = questionary.checkbox(
             "Use the Space bar to select/unselect analysts.",
             choices=[questionary.Choice(display, value=value) for display, value in ANALYST_ORDER],
-            instruction="\n\nPress 'a' to toggle all.\n\nPress Enter when done to run the hedge fund.",
+            instruction="\n\nPress 'a' to toggle all.\n\nPress Enter when done to run the QuantWise.",
             validate=lambda x: len(x) > 0 or "You must select at least one analyst.",
             style=questionary.Style(
                 [
@@ -129,7 +129,7 @@ def main() -> int:
         )
 
     engine = BacktestEngine(
-        agent=run_hedge_fund,
+        agent=run_quantwise,
         tickers=tickers,
         start_date=args.start_date,
         end_date=args.end_date,

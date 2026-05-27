@@ -24,7 +24,7 @@ router = APIRouter(prefix="/flows", tags=["flows"])
     },
 )
 async def create_flow(request: FlowCreateRequest, db: Session = Depends(get_db)):
-    """Create a new hedge fund flow"""
+    """Create a new QuantWise flow"""
     try:
         repo = FlowRepository(db)
         flow = repo.create_flow(

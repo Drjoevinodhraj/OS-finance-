@@ -177,7 +177,7 @@ def run_graph(
     )
 
 
-def parse_hedge_fund_response(response):
+def parse_quantwise_response(response):
     """Parses a JSON string and returns a dictionary."""
     try:
         return json.loads(response)

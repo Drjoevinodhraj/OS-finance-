@@ -1,13 +1,13 @@
-# AI Hedge Fund - Backend [WIP] 🚧
+# QuantWise - Backend [WIP] 🚧
 This project is currently a work in progress.  To track progress, please get updates [here](https://x.com/virattt).
 
-This is the backend server for the AI Hedge Fund project. It provides a simple REST API to interact with the AI Hedge Fund system, allowing you to run the hedge fund through a web interface.
+This is the backend server for the QuantWise project. It provides a simple REST API to interact with QuantWise through a web interface.
 
 ## Overview
 
-This backend project is a FastAPI application that serves as the server-side component of the AI Hedge Fund system. It exposes endpoints for running the hedge fund trading system and backtester.
+This backend project is a FastAPI application that serves as the server-side component of QuantWise. It exposes endpoints for running the trading system and backtester.
 
-This backend is designed to work with a future frontend application that will allow users to interact with the AI Hedge Fund system through their browser.
+This backend is designed to work with a future frontend application that will allow users to interact with the QuantWise system through their browser.
 
 ## Installation
 
@@ -15,8 +15,8 @@ This backend is designed to work with a future frontend application that will al
 
 1. Clone the repository:
 ```bash
-git clone https://github.com/virattt/ai-hedge-fund.git
-cd ai-hedge-fund
+git clone https://github.com/virattt/quantwise.git
+cd quantwise
 ```
 
 2. Install Poetry (if not already installed):
@@ -44,7 +44,7 @@ OPENAI_API_KEY=your-openai-api-key
 # For running LLMs hosted by groq (deepseek, llama3, etc.)
 GROQ_API_KEY=your-groq-api-key
 
-# For getting financial data to power the hedge fund
+# For getting financial data to power the QuantWise
 FINANCIAL_DATASETS_API_KEY=your-financial-datasets-api-key
 ```
 
@@ -68,7 +68,7 @@ The API will be available at:
 
 ## API Endpoints
 
-- `POST /hedge-fund/run`: Run the AI Hedge Fund with specified parameters
+- `POST /quantwise/run`: Run the QuantWise with specified parameters
 - `GET /ping`: Simple endpoint to test server connectivity
 
 ## Project Structure
@@ -81,7 +81,7 @@ app/backend/
 │   └── schemas.py            # Pydantic schema definitions
 ├── routes/                   # API routes
 │   ├── __init__.py           # Router registry
-│   ├── hedge_fund.py         # Hedge fund endpoints
+│   ├── quantwise.py         # QuantWise endpoints
 │   └── health.py             # Health check endpoints
 ├── services/                 # Business logic
 │   ├── graph.py              # Agent graph functionality

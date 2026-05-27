@@ -1,15 +1,15 @@
 # Web Application
-The AI Hedge Fund app is a complete system with both frontend and backend components that enables you to run an AI-powered hedge fund trading system through a web interface on your own computer.
+The QuantWise app is a complete system with both frontend and backend components that enables you to run the QuantWise AI-powered trading system through a web interface on your own computer.
 
 <img width="1721" alt="Screenshot 2025-06-28 at 6 41 03 PM" src="https://github.com/user-attachments/assets/b95ab696-c9f4-416c-9ad1-51feb1f5374b" />
 
 
 ## Overview
 
-The AI Hedge Fund consists of:
+The QuantWise consists of:
 
-- **Backend**: A FastAPI application that provides a REST API to run the hedge fund trading system and backtester
-- **Frontend**: A React/Vite application that offers a user-friendly interface to visualize and control the hedge fund operations
+- **Backend**: A FastAPI application that provides a REST API to run the QuantWise trading system and backtester
+- **Frontend**: A React/Vite application that offers a user-friendly interface to visualize and control the QuantWise operations
 
 ## Table of Contents
 
@@ -86,8 +86,8 @@ If you prefer to set up each component manually or need more control:
 
 1. Clone the repository:
 ```bash
-git clone https://github.com/virattt/ai-hedge-fund.git
-cd ai-hedge-fund
+git clone https://github.com/virattt/quantwise.git
+cd quantwise
 ```
 
 2. Set up your environment variables:
@@ -104,7 +104,7 @@ OPENAI_API_KEY=your-openai-api-key
 # For running LLMs hosted by groq (deepseek, llama3, etc.)
 GROQ_API_KEY=your-groq-api-key
 
-# For getting financial data to power the hedge fund
+# For getting financial data to power the QuantWise
 FINANCIAL_DATASETS_API_KEY=your-financial-datasets-api-key
 ```
 
@@ -227,5 +227,5 @@ If ports 8000 or 5173 are in use:
 - **Or use different ports** by modifying the scripts
 
 ### Getting Help
-- Check the [GitHub Issues](https://github.com/virattt/ai-hedge-fund/issues)
+- Check the [GitHub Issues](https://github.com/virattt/quantwise/issues)
 - Follow updates on [Twitter](https://x.com/virattt) 

@@ -2,22 +2,22 @@ from typing import List, Optional, Dict, Any
 from datetime import datetime
 from sqlalchemy.orm import Session
 from sqlalchemy import desc, func
-from app.backend.database.models import HedgeFundFlowRun
+from app.backend.database.models import QuantWiseFlowRun
 from app.backend.models.schemas import FlowRunStatus
 
 
 class FlowRunRepository:
-    """Repository for HedgeFundFlowRun CRUD operations"""
+    """Repository for QuantWiseFlowRun CRUD operations"""
     
     def __init__(self, db: Session):
         self.db = db
     
-    def create_flow_run(self, flow_id: int, request_data: Dict[str, Any] = None) -> HedgeFundFlowRun:
+    def create_flow_run(self, flow_id: int, request_data: Dict[str, Any] = None) -> QuantWiseFlowRun:
         """Create a new flow run"""
         # Get the next run number for this flow
         run_number = self._get_next_run_number(flow_id)
         
-        flow_run = HedgeFundFlowRun(
+        flow_run = QuantWiseFlowRun(
             flow_id=flow_id,
             request_data=request_data,
             run_number=run_number,
@@ -28,38 +28,38 @@ class FlowRunRepository:
         self.db.refresh(flow_run)
         return flow_run
     
-    def get_flow_run_by_id(self, run_id: int) -> Optional[HedgeFundFlowRun]:
+    def get_flow_run_by_id(self, run_id: int) -> Optional[QuantWiseFlowRun]:
         """Get a flow run by its ID"""
-        return self.db.query(HedgeFundFlowRun).filter(HedgeFundFlowRun.id == run_id).first()
+        return self.db.query(QuantWiseFlowRun).filter(QuantWiseFlowRun.id == run_id).first()
     
-    def get_flow_runs_by_flow_id(self, flow_id: int, limit: int = 50, offset: int = 0) -> List[HedgeFundFlowRun]:
+    def get_flow_runs_by_flow_id(self, flow_id: int, limit: int = 50, offset: int = 0) -> List[QuantWiseFlowRun]:
         """Get all runs for a specific flow, ordered by most recent first"""
         return (
-            self.db.query(HedgeFundFlowRun)
-            .filter(HedgeFundFlowRun.flow_id == flow_id)
-            .order_by(desc(HedgeFundFlowRun.created_at))
+            self.db.query(QuantWiseFlowRun)
+            .filter(QuantWiseFlowRun.flow_id == flow_id)
+            .order_by(desc(QuantWiseFlowRun.created_at))
             .limit(limit)
             .offset(offset)
             .all()
         )
     
-    def get_active_flow_run(self, flow_id: int) -> Optional[HedgeFundFlowRun]:
+    def get_active_flow_run(self, flow_id: int) -> Optional[QuantWiseFlowRun]:
         """Get the current active (IN_PROGRESS) run for a flow"""
         return (
-            self.db.query(HedgeFundFlowRun)
+            self.db.query(QuantWiseFlowRun)
             .filter(
-                HedgeFundFlowRun.flow_id == flow_id,
-                HedgeFundFlowRun.status == FlowRunStatus.IN_PROGRESS.value
+                QuantWiseFlowRun.flow_id == flow_id,
+                QuantWiseFlowRun.status == FlowRunStatus.IN_PROGRESS.value
             )
             .first()
         )
     
-    def get_latest_flow_run(self, flow_id: int) -> Optional[HedgeFundFlowRun]:
+    def get_latest_flow_run(self, flow_id: int) -> Optional[QuantWiseFlowRun]:
         """Get the most recent run for a flow"""
         return (
-            self.db.query(HedgeFundFlowRun)
-            .filter(HedgeFundFlowRun.flow_id == flow_id)
-            .order_by(desc(HedgeFundFlowRun.created_at))
+            self.db.query(QuantWiseFlowRun)
+            .filter(QuantWiseFlowRun.flow_id == flow_id)
+            .order_by(desc(QuantWiseFlowRun.created_at))
             .first()
         )
     
@@ -69,7 +69,7 @@ class FlowRunRepository:
         status: Optional[FlowRunStatus] = None,
         results: Optional[Dict[str, Any]] = None,
         error_message: Optional[str] = None
-    ) -> Optional[HedgeFundFlowRun]:
+    ) -> Optional[QuantWiseFlowRun]:
         """Update an existing flow run"""
         flow_run = self.get_flow_run_by_id(run_id)
         if not flow_run:
@@ -108,8 +108,8 @@ class FlowRunRepository:
     def delete_flow_runs_by_flow_id(self, flow_id: int) -> int:
         """Delete all runs for a specific flow. Returns count of deleted runs."""
         deleted_count = (
-            self.db.query(HedgeFundFlowRun)
-            .filter(HedgeFundFlowRun.flow_id == flow_id)
+            self.db.query(QuantWiseFlowRun)
+            .filter(QuantWiseFlowRun.flow_id == flow_id)
             .delete()
         )
         self.db.commit()
@@ -118,16 +118,16 @@ class FlowRunRepository:
     def get_flow_run_count(self, flow_id: int) -> int:
         """Get total count of runs for a flow"""
         return (
-            self.db.query(HedgeFundFlowRun)
-            .filter(HedgeFundFlowRun.flow_id == flow_id)
+            self.db.query(QuantWiseFlowRun)
+            .filter(QuantWiseFlowRun.flow_id == flow_id)
             .count()
         )
     
     def _get_next_run_number(self, flow_id: int) -> int:
         """Get the next run number for a flow"""
         max_run_number = (
-            self.db.query(func.max(HedgeFundFlowRun.run_number))
-            .filter(HedgeFundFlowRun.flow_id == flow_id)
+            self.db.query(func.max(QuantWiseFlowRun.run_number))
+            .filter(QuantWiseFlowRun.flow_id == flow_id)
             .scalar()
         )
         return (max_run_number or 0) + 1 

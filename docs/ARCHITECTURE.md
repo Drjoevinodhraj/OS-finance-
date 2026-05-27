@@ -1,4 +1,4 @@
-# AI Hedge Fund — Platform Architecture
+# QuantWise — Platform Architecture
 
 > **Intelligent Workflow Orchestrator** combining multi-agent AI, Rust-quant simulation, and FinLLMOpt models into a unified financial analysis platform.
 
@@ -26,7 +26,7 @@ graph TB
     end
 
     subgraph "Agent Ecosystem"
-        HF["Hedge Fund Agents<br/>21 LangChain Agents"]
+        HF["QuantWise Agents<br/>21 LangChain Agents"]
         FL["FinLLMOpt Models<br/>FinChat-XS + Llama-FinSent-S"]
         QR["Quant Engine<br/>stochastic-rs (Rust)"]
         AR["Finance Roles<br/>Revenue, Controller, FP&A, COGS, OpEx"]

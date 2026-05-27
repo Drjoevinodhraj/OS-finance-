@@ -27,7 +27,7 @@ export const backtestApi = {
     const { signal } = controller;
 
     // Make a POST request to the backtest endpoint
-    fetch(`${API_BASE_URL}/hedge-fund/backtest`, {
+    fetch(`${API_BASE_URL}/quantwise/backtest`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

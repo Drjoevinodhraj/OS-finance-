@@ -15,11 +15,11 @@ services:
       - "11434:11434"
     restart: unless-stopped
 
-  hedge-fund:
+  quantwise:
     build:
       context: ..
       dockerfile: docker/Dockerfile
-    image: ai-hedge-fund
+    image: quantwise
     volumes:
       - ../.env:/app/.env
     command: python src/main.py --ticker AAPL,MSFT,NVDA
@@ -30,11 +30,11 @@ services:
     tty: true
     stdin_open: true
 
-  hedge-fund-reasoning:
+  quantwise-reasoning:
     build:
       context: ..
       dockerfile: docker/Dockerfile
-    image: ai-hedge-fund
+    image: quantwise
     volumes:
       - ../.env:/app/.env
     command: python src/main.py --ticker AAPL,MSFT,NVDA --show-reasoning
@@ -45,11 +45,11 @@ services:
     tty: true
     stdin_open: true
 
-  hedge-fund-ollama:
+  quantwise-ollama:
     build:
       context: ..
       dockerfile: docker/Dockerfile
-    image: ai-hedge-fund
+    image: quantwise
     volumes:
       - ../.env:/app/.env
     command: python src/main.py --ticker AAPL,MSFT,NVDA --ollama
@@ -64,7 +64,7 @@ services:
     build:
       context: ..
       dockerfile: docker/Dockerfile
-    image: ai-hedge-fund
+    image: quantwise
     volumes:
       - ../.env:/app/.env
     command: python src/backtester.py --ticker AAPL,MSFT,NVDA
@@ -79,7 +79,7 @@ services:
     build:
       context: ..
       dockerfile: docker/Dockerfile
-    image: ai-hedge-fund
+    image: quantwise
     volumes:
       - ../.env:/app/.env
     command: python src/backtester.py --ticker AAPL,MSFT,NVDA --ollama

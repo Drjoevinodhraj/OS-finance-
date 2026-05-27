@@ -1,7 +1,7 @@
 import { useNodeContext } from '@/contexts/node-context';
 import { api } from '@/services/api';
 import { backtestApi } from '@/services/backtest-api';
-import { BacktestRequest, HedgeFundRequest } from '@/services/types';
+import { BacktestRequest, QuantWiseRequest } from '@/services/types';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 // Connection state for a specific flow
@@ -112,7 +112,7 @@ export function useFlowConnection(flowId: string | null) {
   const canRun = Boolean(flowId && !isConnecting && !isConnected && !isProcessing);
 
   // Start a flow connection
-  const runFlow = useCallback((params: HedgeFundRequest) => {
+  const runFlow = useCallback((params: QuantWiseRequest) => {
     if (!flowId || !canRun) return;
 
     // Reset node states for this flow
@@ -126,7 +126,7 @@ export function useFlowConnection(flowId: string | null) {
 
     try {
       // Start the API call
-      const abortController = api.runHedgeFund(params, nodeContext, flowId);
+      const abortController = api.runQuantWise(params, nodeContext, flowId);
 
       // Update connection with abort controller
       flowConnectionManager.setConnection(flowId, {
@@ -138,7 +138,7 @@ export function useFlowConnection(flowId: string | null) {
       // For now, we'll rely on the complete event from the SSE stream
       
     } catch (error) {
-      console.error('Failed to start hedge fund run:', error);
+      console.error('Failed to start QuantWise run:', error);
       flowConnectionManager.setConnection(flowId, {
         state: 'error',
         error: error instanceof Error ? error.message : 'Unknown error',

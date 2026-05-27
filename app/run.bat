@@ -1,5 +1,5 @@
 @echo off
-REM AI Hedge Fund Web Application Setup and Runner (Windows)
+REM QuantWise Web Application Setup and Runner (Windows)
 REM This script makes it easy for non-technical users to run the full web application
 
 REM Colors for output
@@ -141,7 +141,7 @@ if not exist "backend" (
 )
 
 echo.
-echo %INFO% AI Hedge Fund Web Application Setup
+echo %INFO% QuantWise Web Application Setup
 echo %INFO% This script will install dependencies and start both frontend and backend services
 echo.
 
@@ -167,11 +167,11 @@ if not exist "..\.env" (
 
 REM Setup database
 echo %INFO% Setting up database...
-echo %INFO% Database: SQLite (hedge_fund.db)
+echo %INFO% Database: SQLite (quantwise.db)
 echo %INFO% Location: Project root directory
 echo %INFO% Tables will be created automatically on first backend startup
 
-if exist "..\hedge_fund.db" (
+if exist "..\quantwise.db" (
     echo %SUCCESS% Database file already exists
 ) else (
     echo %INFO% Database will be created when backend starts for the first time
@@ -218,7 +218,7 @@ if exist "node_modules" (
 cd ..
 
 REM Start services
-echo %INFO% Starting the AI Hedge Fund web application...
+echo %INFO% Starting the QuantWise web application...
 echo %INFO% Press Ctrl+C to stop all services
 echo.
 
@@ -235,7 +235,7 @@ REM Check database initialization
 echo %INFO% Checking database initialization...
 timeout /t 2 /nobreak >nul
 
-if exist "..\hedge_fund.db" (
+if exist "..\quantwise.db" (
     echo %SUCCESS% Database initialized successfully
 ) else (
     echo %WARNING% Database file not found, but will be created on first API call
@@ -254,11 +254,11 @@ timeout /t 2 /nobreak >nul
 start http://localhost:5173
 
 echo.
-echo %SUCCESS% AI Hedge Fund web application is now running
+echo %SUCCESS% QuantWise web application is now running
 echo %INFO% Frontend: http://localhost:5173
 echo %INFO% Backend:  http://localhost:8000
 echo %INFO% Docs:     http://localhost:8000/docs
-echo %INFO% Database: SQLite (hedge_fund.db in project root)
+echo %INFO% Database: SQLite (quantwise.db in project root)
 echo.
 echo %INFO% Press any key to stop both services...
 pause >nul

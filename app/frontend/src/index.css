@@ -4,43 +4,40 @@
 
 @layer base {
   :root {
-    --background: 0 0% 94%;
-    --foreground: 0 0% 3.9%;
+    --background: 220 14% 96%;
+    --foreground: 220 20% 10%;
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 3.9%;
+    --card-foreground: 220 20% 10%;
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 3.9%;
-    --primary: 0 0% 9%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 0 0% 96.1%;
-    --secondary-foreground: 0 0% 9%;
-    --muted: 0 0% 96.1%;
-    --muted-foreground: 0 0% 45.1%;
-    --accent: 0 0% 96.1%;
-    --accent-foreground: 0 0% 9%;
+    --popover-foreground: 220 20% 10%;
+    --primary: 225 75% 56%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 14% 92%;
+    --secondary-foreground: 220 20% 10%;
+    --muted: 220 14% 92%;
+    --muted-foreground: 220 10% 50%;
+    --accent: 225 75% 95%;
+    --accent-foreground: 225 75% 30%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 85%;
-    --node-border: 0 0% 88%;
-    --node-border-hover: 0 0% 75%;
-    --node-border-selected: 0 0% 10%;
-    --status-border: 0 0% 85%;
-    --input: 0 0% 89.8%;
-    --ring: 0 0% 3.9%;
+    --border: 220 14% 88%;
+    --node-border: 220 14% 88%;
+    --node-border-hover: 220 14% 78%;
+    --node-border-selected: 225 75% 56%;
+    --status-border: 220 14% 88%;
+    --input: 220 14% 90%;
+    --ring: 225 75% 56%;
     --radius: 0.5rem;
-    --sidebar-background: 0 0% 98%;
+    --sidebar-background: 220 14% 97%;
     --panel-bg: 0 0% 100%;
     --node-bg: 0 0% 100%;
     
-    /* Hover colors for light theme */
-    --hover-background: rgb(156 163 175 / 0.3); /* gray-400/30 */
-    --hover-foreground: 0 0% 15%;
+    --hover-background: rgb(99 102 241 / 0.08);
+    --hover-foreground: 220 20% 15%;
     
-    /* Active/selected colors for light theme */
-    --active-background: rgb(229 231 235 / 0.8); /* gray-200/80 */
-    --active-foreground: 0 0% 10%;
+    --active-background: rgb(99 102 241 / 0.15);
+    --active-foreground: 220 20% 10%;
     
-    /* Ramp Grey Colors */
     --ramp-grey-100: #f5f5f5;
     --ramp-grey-200: #e6e6e6;
     --ramp-grey-300: #d9d9d9;
@@ -52,95 +49,91 @@
     --ramp-grey-900: #1e1e1e;
     --ramp-grey-1000: #111111;
 
-    /* Tab Colors - Light Theme */
     --tab-active-text: #1a1a1a;
     --tab-inactive-text: #666666;
     --tab-hover-text: #1a1a1a;
     --tab-background: #ffffff;
     --tab-hover-background: #f0f0f0;
     --tab-border: #e0e0e0;
-    --tab-accent: #007acc;
-    --tab-icon-active: #007acc;
+    --tab-accent: #4f6ef5;
+    --tab-icon-active: #4f6ef5;
     --tab-icon-inactive: #666666;
     --tab-close-hover: #e0e0e0;
 
     font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
     line-height: 1.5;
     font-weight: 400;
-    --chart-1: 12 76% 61%;
-    --chart-2: 173 58% 39%;
-    --chart-3: 197 37% 24%;
-    --chart-4: 43 74% 66%;
-    --chart-5: 27 87% 67%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --chart-1: 225 75% 56%;
+    --chart-2: 160 84% 39%;
+    --chart-3: 35 92% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+    --sidebar-foreground: 220 14% 30%;
+    --sidebar-primary: 225 75% 56%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 14% 92%;
+    --sidebar-accent-foreground: 220 20% 10%;
+    --sidebar-border: 220 14% 88%;
+    --sidebar-ring: 225 75% 56%;
   }
 
   .dark {
-    --background: 0 0% 3.9%;
-    --foreground: 0 0% 98%;
-    --card: 0 0% 3.9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 0 0% 3.9%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 0 0% 9%;
-    --secondary: 0 0% 14.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 0 0% 14.9%;
-    --muted-foreground: 0 0% 63.9%;
-    --accent: 0 0% 14.9%;
-    --accent-foreground: 0 0% 98%;
+    --background: 222 47% 8%;
+    --foreground: 210 40% 96%;
+    --card: 222 47% 11%;
+    --card-foreground: 210 40% 96%;
+    --popover: 222 47% 11%;
+    --popover-foreground: 210 40% 96%;
+    --primary: 225 75% 56%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 222 40% 16%;
+    --secondary-foreground: 210 40% 96%;
+    --muted: 222 40% 16%;
+    --muted-foreground: 215 20% 60%;
+    --accent: 225 75% 20%;
+    --accent-foreground: 210 40% 96%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 25%;
-    --node-border: 0 0% 25%;
-    --node-border-hover: 0 0% 40%;
-    --node-border-selected: 0 0% 90%;
-    --status-border: 0 0% 25%;
-    --input: 0 0% 14.9%;
-    --ring: 0 0% 83.1%;
-    --panel-bg: 240 3% 11%;
-    --node-bg: 240 3% 11%;
-    --sidebar-background: 240 5.9% 16%;
+    --border: 222 40% 18%;
+    --node-border: 222 40% 18%;
+    --node-border-hover: 222 40% 28%;
+    --node-border-selected: 225 75% 56%;
+    --status-border: 222 40% 18%;
+    --input: 222 40% 16%;
+    --ring: 225 75% 56%;
+    --panel-bg: 222 47% 10%;
+    --node-bg: 222 47% 10%;
+    --sidebar-background: 222 47% 9%;
     
-    /* Hover colors for dark theme */
-    --hover-background: rgb(55 65 81 / 0.5); /* gray-700/50 */
-    --hover-foreground: 0 0% 95%;
+    --hover-background: rgb(99 102 241 / 0.12);
+    --hover-foreground: 210 40% 96%;
     
-    /* Active/selected colors for dark theme */
-    --active-background: rgb(55 65 81 / 0.8); /* gray-700/80 */
-    --active-foreground: 0 0% 98%;
+    --active-background: rgb(99 102 241 / 0.2);
+    --active-foreground: 210 40% 98%;
 
-    /* Tab Colors - Dark Theme */
-    --tab-active-text: #cccccc;
+    --tab-active-text: #e0e0e0;
     --tab-inactive-text: #969696;
-    --tab-hover-text: #cccccc;
-    --tab-background: #1e1e1e;
-    --tab-hover-background: #1e1e1e;
-    --tab-border: #333333;
-    --tab-accent: #007acc;
-    --tab-icon-active: #007acc;
+    --tab-hover-text: #e0e0e0;
+    --tab-background: #1a1d2e;
+    --tab-hover-background: #1a1d2e;
+    --tab-border: #2a2d3e;
+    --tab-accent: #6b8cff;
+    --tab-icon-active: #6b8cff;
     --tab-icon-inactive: #858585;
     --tab-close-hover: #464647;
 
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
+    --chart-1: 225 75% 56%;
+    --chart-2: 160 84% 45%;
+    --chart-3: 35 92% 55%;
     --chart-4: 280 65% 60%;
     --chart-5: 340 75% 55%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-foreground: 215 20% 75%;
+    --sidebar-primary: 225 75% 56%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-accent: 222 40% 16%;
+    --sidebar-accent-foreground: 210 40% 96%;
+    --sidebar-border: 222 40% 18%;
+    --sidebar-ring: 225 75% 56%;
   }
 }
 
@@ -197,6 +190,121 @@
 
   body {
     @apply bg-background text-foreground;
+    background-image:
+      radial-gradient(rgba(99 102 241 / 0.06) 1px, transparent 0),
+      radial-gradient(rgba(16 185 129 / 0.04) 1px, transparent 0),
+      radial-gradient(rgba(239 68 68 / 0.03) 1px, transparent 0);
+    background-size: 40px 40px, 60px 60px, 80px 80px;
+    background-position: 0 0, 20px 20px, 10px 10px;
+    position: relative;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .bg-orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.5;
+  }
+
+  .bg-orb:nth-child(1) {
+    width: 500px;
+    height: 500px;
+    background: rgba(79, 110, 245, 0.3);
+    top: -10%;
+    left: -5%;
+    animation: orbDrift1 25s ease-in-out infinite;
+  }
+
+  .bg-orb:nth-child(2) {
+    width: 400px;
+    height: 400px;
+    background: rgba(16, 185, 129, 0.25);
+    top: 60%;
+    right: -5%;
+    animation: orbDrift2 30s ease-in-out infinite;
+  }
+
+  .bg-orb:nth-child(3) {
+    width: 350px;
+    height: 350px;
+    background: rgba(239, 68, 68, 0.2);
+    bottom: -10%;
+    left: 30%;
+    animation: orbDrift3 35s ease-in-out infinite;
+  }
+
+  .bg-orb:nth-child(4) {
+    width: 300px;
+    height: 300px;
+    background: rgba(168, 85, 247, 0.2);
+    top: 20%;
+    left: 50%;
+    animation: orbDrift4 40s ease-in-out infinite;
+  }
+
+  .bg-orb:nth-child(5) {
+    width: 250px;
+    height: 250px;
+    background: rgba(251, 191, 36, 0.15);
+    top: 70%;
+    left: 10%;
+    animation: orbDrift5 28s ease-in-out infinite;
+  }
+
+  @keyframes orbDrift1 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    25% { transform: translate(100px, 80px) scale(1.1); }
+    50% { transform: translate(50px, 150px) scale(0.9); }
+    75% { transform: translate(-30px, 60px) scale(1.05); }
+  }
+
+  @keyframes orbDrift2 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    25% { transform: translate(-80px, -60px) scale(1.1); }
+    50% { transform: translate(-120px, -30px) scale(0.9); }
+    75% { transform: translate(-40px, -90px) scale(1.05); }
+  }
+
+  @keyframes orbDrift3 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(80px, -50px) scale(1.15); }
+    66% { transform: translate(-60px, -30px) scale(0.85); }
+  }
+
+  @keyframes orbDrift4 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    25% { transform: translate(-60px, 50px) scale(1.1); }
+    50% { transform: translate(40px, 100px) scale(1.2); }
+    75% { transform: translate(80px, 20px) scale(0.9); }
+  }
+
+  @keyframes orbDrift5 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(-40px, -60px) scale(1.15); }
+  }
+
+  .bg-orb-dark {
+    opacity: 0.7;
   }
 
   html,
@@ -204,6 +312,11 @@
   #root {
     height: 100%;
     margin: 0;
+  }
+
+  #root {
+    position: relative;
+    z-index: 1;
   }
 
   @font-face {
@@ -304,7 +417,7 @@
   inset: 0;
   border-radius: 0.5rem;
   background: linear-gradient(90deg, 
-    #2383F4, #5e61e7, #8F00FF, #7831d4, #2383F4
+    #4f6ef5, #6b8cff, #818cf8, #6b8cff, #4f6ef5
   );
   background-size: 200% 100%;
   animation: gradientFlow 3s linear infinite;
@@ -337,7 +450,7 @@
 /* Gradient text animation */
 .gradient-text {
   background: linear-gradient(90deg, 
-    #2383F4, #5e61e7, #8F00FF, #7831d4, #2383F4
+    #4f6ef5, #6b8cff, #818cf8, #6b8cff, #4f6ef5
   );
   background-size: 200% 100%;
   animation: gradientFlow 3s linear infinite;
